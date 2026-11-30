@@ -38,7 +38,7 @@ student records.
 3. Set the build command to:
 
    ```sh
-   npm --prefix frontend ci && npm --prefix frontend run build && npm --prefix backend ci
+   npm --prefix frontend ci --include=dev && npm --prefix frontend run build && npm --prefix backend ci
    ```
 
 4. Set the start command to:
