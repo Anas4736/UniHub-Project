@@ -1,0 +1,97 @@
+.page { display: flex; flex-direction: column; gap: 22px; }
+
+.card {
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: 20px 24px; box-shadow: var(--shadow-sm);
+}
+.cardTitle { font-size: 14px; font-weight: 700; color: var(--color-text); margin-bottom: 16px; }
+
+/* Threshold */
+.thresholdControl { display: flex; align-items: center; gap: 8px; }
+.thresholdLabel   { font-size: 12.5px; color: var(--color-text-secondary); font-weight: 500; }
+.thresholdInput {
+  width: 56px; height: 32px; border: 1.5px solid var(--color-border);
+  border-radius: 6px; padding: 0 8px; font-size: 13px; text-align: center;
+  outline: none; font-family: inherit; color: var(--color-text); background: var(--color-bg);
+}
+.thresholdInput:focus { border-color: var(--color-primary); }
+.thresholdUnit { font-size: 13px; color: var(--color-text-secondary); }
+
+/* Summary row */
+.summaryRow { display: flex; gap: 12px; flex-wrap: wrap; }
+.summaryChip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: var(--radius-md); border: 1px solid transparent;
+  font-size: 12.5px; cursor: pointer; transition: box-shadow var(--transition);
+}
+.summaryChip:hover { box-shadow: var(--shadow-sm); }
+.chipNum { font-size: 20px; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; }
+.chipAll  { background: var(--color-bg); border-color: var(--color-border); color: var(--color-text); }
+.chipOk   { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.25); color: #065F46; }
+.chipWarn { background: rgba(239,68,68,0.07); border-color: rgba(239,68,68,0.2); color: #991B1B; }
+
+/* Filter tabs */
+.filterTabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.filterTab {
+  padding: 7px 14px; border-radius: 999px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-card); color: var(--color-text-secondary);
+  font-size: 12.5px; font-weight: 500; cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+.filterTab:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.filterTabActive {
+  background: var(--color-primary); border-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Attendance rows */
+.attRow {
+  padding: 16px 0; border-bottom: 1px solid var(--color-border-light);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.attRow:last-child { border-bottom: none; }
+.attRowWarn { background: rgba(239,68,68,0.02); border-radius: var(--radius-md); padding: 14px 12px; }
+
+.rowLeft { display: flex; flex-direction: column; gap: 2px; }
+.rowCode { font-size: 12.5px; font-weight: 800; color: var(--color-primary); }
+.rowName { font-size: 14px; font-weight: 600; color: var(--color-text); }
+.shortageTag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 600; color: #DC2626;
+  background: rgba(239,68,68,0.08); border-radius: 999px; padding: 2px 10px; width: fit-content;
+  margin-top: 2px;
+}
+
+.rowStats {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.statPair { display: flex; align-items: baseline; gap: 3px; }
+.statNum  { font-size: 16px; font-weight: 700; color: var(--color-text); }
+.statDen  { font-size: 13px; color: var(--color-text-muted); }
+.statLbl  { font-size: 11px; color: var(--color-text-muted); margin-left: 2px; }
+
+/* Progress bar */
+.progressWrap { }
+.progressTrack {
+  height: 6px; border-radius: 999px; background: var(--color-bg);
+  position: relative; overflow: visible;
+}
+.progressFill {
+  height: 100%; border-radius: 999px; transition: width 400ms ease;
+}
+.progressThreshold {
+  position: absolute; top: -3px; bottom: -3px; width: 2px;
+  background: #F59E0B; border-radius: 1px;
+}
+
+/* Tooltip */
+.tooltip {
+  background: #fff; border: 1px solid var(--color-border); border-radius: 8px;
+  padding: 10px 14px; font-size: 12.5px; box-shadow: var(--shadow-md);
+  line-height: 1.6;
+}
+
+.unitNote {
+  font-size: 12px; color: var(--color-text-muted); padding: 2px 0;
+}

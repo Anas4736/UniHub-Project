@@ -1,0 +1,69 @@
+.page { display: flex; flex-direction: column; gap: 22px; }
+
+/* Filter bar */
+.filterBar { display: flex; gap: 12px; flex-wrap: wrap; }
+.searchWrap {
+  flex: 1; min-width: 200px; display: flex; align-items: center; gap: 10px;
+  background: var(--color-card); border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md); padding: 0 14px; height: 40px;
+  transition: border-color var(--transition);
+}
+.searchWrap:focus-within { border-color: var(--color-primary); }
+.searchIcon { color: var(--color-text-muted); flex-shrink: 0; }
+.searchInput {
+  flex: 1; border: none; outline: none; background: transparent;
+  font-size: 13.5px; color: var(--color-text); font-family: inherit;
+}
+.typeSelect {
+  height: 40px; border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+  padding: 0 12px; font-size: 13px; font-family: inherit; color: var(--color-text);
+  background: var(--color-card); outline: none; cursor: pointer;
+}
+.typeSelect:focus { border-color: var(--color-primary); }
+
+/* Course group */
+.courseGroup {
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.groupHeader {
+  display: flex; align-items: center; gap: 10px; padding: 14px 20px;
+  background: var(--color-bg); border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+.groupCode { font-size: 12.5px; font-weight: 800; color: var(--color-primary); font-family: monospace; }
+.groupName { font-size: 13.5px; font-weight: 600; color: var(--color-text); flex: 1; }
+.groupCount { font-size: 11.5px; color: var(--color-text-muted); }
+
+/* Resource list */
+.resList { display: flex; flex-direction: column; }
+.resCard {
+  display: flex; align-items: center; gap: 14px; padding: 14px 20px;
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background var(--transition);
+}
+.resCard:last-child { border-bottom: none; }
+.resCard:hover { background: var(--color-bg); }
+
+.resIcon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--color-primary-muted); color: var(--color-primary);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.resBody { flex: 1; min-width: 0; }
+.resTitle { font-size: 13.5px; font-weight: 600; color: var(--color-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resMeta { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.resType { font-size: 11px; color: var(--color-text-muted); font-weight: 500; }
+.resDate { font-size: 11px; color: var(--color-text-muted); }
+
+.downloadBtn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px; background: var(--color-primary); color: #fff;
+  border-radius: 7px; font-size: 12.5px; font-weight: 600; text-decoration: none;
+  flex-shrink: 0; transition: background var(--transition);
+}
+.downloadBtn:hover { background: var(--color-primary-hover); text-decoration: none; }
+
+.noLink { font-size: 12px; color: var(--color-text-muted); font-style: italic; }
+
+.skeletonList { display: flex; flex-direction: column; gap: 0; }

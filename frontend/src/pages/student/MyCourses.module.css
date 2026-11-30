@@ -1,0 +1,45 @@
+.page { display: flex; flex-direction: column; gap: 28px; }
+
+.termSection { display: flex; flex-direction: column; gap: 14px; }
+
+.termHeader {
+  font-size: 13px; font-weight: 700; color: var(--color-text-secondary);
+  text-transform: uppercase; letter-spacing: 0.6px;
+  padding-bottom: 8px; border-bottom: 2px solid var(--color-border);
+}
+
+.grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px)  { .grid { grid-template-columns: 1fr; } }
+
+.courseCard {
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 10px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.courseCard:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.codeWrap { display: flex; align-items: center; gap: 8px; }
+.courseCode { font-size: 12.5px; font-weight: 800; color: var(--color-primary); font-family: 'JetBrains Mono', monospace; }
+.courseType { font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 2px 8px; }
+.termBadge  { font-size: 11px; color: var(--color-text-muted); white-space: nowrap; }
+
+.courseName { font-size: 14px; font-weight: 600; color: var(--color-text); line-height: 1.4; flex: 1; }
+
+.cardMeta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.metaItem { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--color-text-secondary); }
+
+.status_active    { color: #10B981; font-weight: 600; }
+.status_enrolled  { color: #10B981; font-weight: 600; }
+.status_withdrawn { color: #EF4444; font-weight: 600; }
+.statusDefault    { color: var(--color-text-secondary); }
+
+.skeletonCard {
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm);
+}
