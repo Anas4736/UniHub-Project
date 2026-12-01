@@ -61,7 +61,7 @@ UniHub verifies passwords with **scrypt** and uses an **HTTP-only session cookie
 
 ## Project team
 
-**Sudhanshu Singh · Mohd Anas · Sumayah Lateef**
+**Mohd Anas · Sudhanshu Singh · Sumayah Lateef**
 
 MCA102 · Database Management Systems  
 Thapar Institute of Engineering & Technology · Academic Session 2026–27
