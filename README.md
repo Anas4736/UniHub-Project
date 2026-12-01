@@ -1,86 +1,69 @@
-# 🎓 UniHub
+# UniHub
 
-**A centralized academic management system with an AI SQL Copilot**
+**Academic management portal with attendance planning and an AI SQL Copilot**
 
-UniHub helps students answer questions like *“How many classes do I need to attend to reach 75%?”* Faculty can explore attendance and results across the courses they teach, while administrators manage faculty records and browse the academic catalog. All three dashboards draw from the same Oracle database.
+[Live application](https://unihub-project.onrender.com/) · [Deployment guide](./DEPLOYMENT.md)
 
-[Explore the dashboards](#three-dashboards) · [Try the planner](#attendance-what-if-planner) · [Run locally](#run-locally) · [Deploy on Render](./DEPLOYMENT.md)
+UniHub brings attendance, assessments, timetables, and course resources into one portal. Students can see whether an attendance target is still within reach. Faculty can review performance across the courses they teach. Administrators maintain faculty records and oversee the academic catalog. All three dashboards use the same Oracle database, with access determined by the signed-in user’s role.
 
-## Three dashboards
+## Dashboards
 
-| Role | What you can do |
+| Role | Capabilities |
 | --- | --- |
-| 🎒 **Student** | View your timetable, course resources, attendance and assessment results. Test an attendance scenario or ask the Copilot about your courses. |
-| 📊 **Faculty** | Explore assigned courses, enrolled students, assessments and class sessions. Compare attendance and performance across a selected cohort, or query your teaching data with the Copilot. |
-| 🗂️ **Admin** | Browse students, courses and term-specific course offerings. Create, edit and delete faculty records, subject to database constraints. |
+| **Student** | Track attendance by course, review assessment results, check the timetable, access learning resources, and explore attendance scenarios. |
+| **Faculty** | Review assigned courses, class sessions, and assessments. Filter enrolled students by cohort and compare attendance and academic performance. |
+| **Administrator** | Browse students, courses, and term-specific offerings. Create, update, and delete faculty records subject to database integrity constraints. |
 
 ## Attendance What-If Planner
 
-Suppose you have attended **14 of 20** class units. Your attendance is **70%**. Attending the next three brings you to **17/23 (73.9%)**. Attending four brings you to **18/24 (75%)**.
+The planner answers a practical question: **“Can I still reach my attendance target before the term ends?”** It uses recorded attendance, the student’s proposed scenario, and the number of scheduled units remaining.
 
-The planner performs this calculation for an enrolled course. Enter a target percentage and the future units you expect to attend or miss. Oracle functions calculate the projected percentage, how many more units you need and how many you can miss. UniHub also checks the remaining timetable. If only three units remain in the example above, it flags 75% as unreachable this term. Trying a scenario leaves your attendance record intact.
+| Scenario | Attended / held | Attendance |
+| --- | ---: | ---: |
+| Current record | 14 / 20 | 70.0% |
+| Attend the next three units | 17 / 23 | 73.9% |
+| Attend the next four units | 18 / 24 | 75.0% |
+
+In this example, reaching 75% requires four more attended units. If only three remain on the timetable, the planner flags the target as unreachable this term. Students can explore different scenarios while preserving their recorded attendance.
 
 ## AI SQL Copilot
 
-> Show my courses with attendance below 75 percent.
+> “Show my courses with attendance below 75 percent.”
 
-1. **Interpret** — Gemini translates the question into a structured plan with the requested fields, filters and ordering.
-2. **Validate** — Express checks the plan against the allowed reporting views and fields, then builds a parameterized query scoped to the signed-in student or faculty member.
-3. **Inspect** — Oracle returns matching records. The interface displays the rows alongside the query plan and SQL, so you can see how the answer was obtained.
+Students and faculty can ask questions about the academic records available to them. Google Gemini interprets the question, Express validates the request, and Oracle supplies the results.
 
-## How the pieces fit together
+1. **Interpret the question.** Gemini identifies the requested fields, filters, and ordering and returns a structured query plan.
+2. **Build the query.** The backend checks the plan against approved reporting views and fields, applies the user’s access scope, and builds parameterized SQL.
+3. **Inspect the answer.** The Copilot displays the matching records alongside the query plan and SQL, so users can trace an answer back to the database.
 
-| Layer | Technology | Responsibility |
+## Architecture
+
+| Layer | Technologies | Responsibility |
 | --- | --- | --- |
-| Web interface | React, Vite, React Router, Axios, Recharts | Role-specific navigation, API requests and academic charts |
-| API and sessions | Node.js, Express, node-oracledb | Verify passwords with scrypt, issue an HTTP-only session cookie, enforce role checks and manage pooled Oracle connections |
-| Academic records | Oracle SQL and PL/SQL | **16 tables**, **6 reporting views** and **9 PL/SQL objects** connect enrollments, teaching sessions, attendance, assessments and marks |
-| Question interpretation | Google Gemini | Convert supported academic questions into plans for the API to validate |
+| **Frontend** | React, Vite, React Router, Axios, Recharts | Role-specific dashboards, navigation, charts, and API requests |
+| **Backend** | Node.js, Express, node-oracledb | Session management, role checks, request validation, and database access |
+| **Database** | Oracle SQL, PL/SQL | Academic records, reporting views, integrity constraints, and attendance calculations |
+| **AI integration** | Google Gemini | Interpretation of natural-language academic questions |
 
-A course offering ties a course to a particular teaching context. Enrollments identify its students, dated sessions supply attendance units, and assessments supply marks. That shared structure lets the same attendance records support both a student's course summary and a faculty member's cohort analysis.
+The database contains **16 relational tables, 6 reporting views, and 9 PL/SQL objects**. A course offering connects a course to a specific term and teaching assignment. Enrollments link students to that offering, class sessions provide the basis for attendance, and assessments organize marks. This structure supports both individual student summaries and faculty-level reporting.
 
-## Run locally
+## Authentication and access
 
-**Prerequisites** — Install Node.js and npm, and have access to an Oracle schema initialized for UniHub. The SQL setup scripts are supplied with the academic project package. For a fresh demo schema, run scripts **01 through 06** in numerical order to create the tables, seed demonstration records, build reporting views and install the PL/SQL objects.
+UniHub verifies passwords with **scrypt** and uses an **HTTP-only session cookie** to identify the signed-in user. Express checks the session and required role before serving protected requests. Student queries are scoped to the student’s own records, and faculty queries are scoped to their teaching assignments.
 
-Clone the repository:
+## Repository
 
-```bash
-git clone https://github.com/Anas4736/UniHub-Project.git
-cd UniHub-Project
-```
-
-Create `backend/.env` using your own connection details. The last two settings enable the SQL Copilot.
-
-```dotenv
-DB_USER=your_oracle_username
-DB_PASSWORD=your_oracle_password
-DB_CONNECTION_STRING=your_oracle_connect_string
-GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=your_enabled_gemini_model
-```
-
-**Terminal 1 · Start the API** from the repository root.
-
-```bash
-cd backend
-npm install
-node server.js
-```
-
-**Terminal 2 · Start the frontend** from the repository root.
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open [localhost:3000](http://localhost:3000) and sign in with a UniHub account provisioned in your Oracle schema. During development, Vite forwards requests under `/api` to Express on port `5000`. To check the backend separately, open the [API health endpoint](http://localhost:5000/api/health).
+| Path | Contents |
+| --- | --- |
+| [`frontend/`](./frontend/) | React application, dashboards, charts, and Copilot interface |
+| [`backend/`](./backend/) | Express API, authentication, Oracle integration, and Copilot query builder |
+| [`DEPLOYMENT.md`](./DEPLOYMENT.md) | Configuration and deployment instructions for Render |
 
 ## Project team
 
-**Mohd Anas · Sudhanshu Singh · Sumayah Lateef**  
-MCA102 — Database Management Systems, Thapar Institute of Engineering & Technology
+**Sudhanshu Singh · Mohd Anas · Sumayah Lateef**
 
-*UniHub is an academic prototype. Attendance and marks are simulated for demonstration.*
+MCA102 · Database Management Systems  
+Thapar Institute of Engineering & Technology · Academic Session 2026–27
+
+*UniHub is an academic prototype. Attendance and assessment records are simulated for demonstration.*
