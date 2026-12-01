@@ -113,7 +113,10 @@ function requireRole(...roles) {
   return (req, res, next) => roles.includes(req.user?.role) ? next() :
     res.status(403).json({ success: false, message: 'Access denied for this role' });
 }
-app.get('/', (req, res) => res.send('UniHub Backend is Running'));
+app.get('/', (req, res, next) => {
+  if (process.env.NODE_ENV === 'production') return next();
+  res.send('UniHub Backend is Running');
+});
 app.get('/api/health', async (req, res, next) => {
   try {
     const rows = await query(`SELECT (SELECT COUNT(*) FROM students) AS students,
